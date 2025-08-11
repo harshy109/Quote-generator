@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Quote of the day</h2>
+        <blockquote class="quote">Loading...</blockquote>
+        <div class="author">Loading...</div>
+        <div class="bottom">
+            <button class="newQuote" onclick="getQuote(api_url)">New Quote</button>
+            <button class="tweetBtn" onclick="tweet()"><img src="R.png">Tweet</button>
+        </div>
+    </div>
+    <script>
+        const quote = document.querySelector('.quote');
+        const author = document.querySelector('.author');
+
+        const api_url = "https://dummyjson.com/quotes/random";
+        
+        async function getQuote(url){
+            const response = await fetch(url);
+            var data = await response.json();
+            console.log(data);
+            quote.innerHTML = '"'+data.quote+'"';
+            author.innerHTML = `<span>- </span>${data.author}`;
+        }
+
+        getQuote(api_url);
+
+        function tweet(){
+            window.open("https://twitter.com/intent/tweet?text="+quote.innerText+""+author.innerText, "Tweet Window", "width= 700, height = 400");
+        }
+
+    </script>
+</body>
+</html>
